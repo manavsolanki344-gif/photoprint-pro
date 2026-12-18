@@ -1,0 +1,277 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ─── Windows 7 / Cross-Browser Compatible CSS ─── */
+
+/* ─── Theme variables ─── */
+:root {
+  --bg-app: #f8fafc;
+  --bg-sidebar: #ffffff;
+  --bg-card: #ffffff;
+  --bg-canvas: #f1f5f9;
+  --bg-toolbar: #ffffff;
+  --border-main: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --accent-soft: #dbeafe;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.dark {
+  --bg-app: #0a0a0f;
+  --bg-sidebar: #0f1117;
+  --bg-card: #151821;
+  --bg-canvas: #060609;
+  --bg-toolbar: #0f1117;
+  --border-main: #1e2231;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #4b5563;
+  --accent: #60a5fa;
+  --accent-hover: #3b82f6;
+  --accent-soft: #1e3a5f;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.4);
+}
+
+/* ─── Base styles — compatible with Win7 Chrome/Firefox ─── */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  /* Windows 7 safe font stack */
+  font-family: 'Segoe UI', Tahoma, Verdana, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+}
+
+#root {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ─── Scrollbars ─── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #94a3b8 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #94a3b8;
+  border-radius: 10px;
+}
+
+.dark *::-webkit-scrollbar-thumb {
+  background-color: #374151;
+}
+
+/* ─── Selection ─── */
+::selection {
+  background: #3b82f6;
+  color: #ffffff;
+}
+
+/* ─── User select ─── */
+.select-none {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+.touch-none {
+  -ms-touch-action: none;
+  touch-action: none;
+}
+
+/* ─── Viewport height — 100vh fallback for Win7 ─── */
+.h-screen-safe {
+  height: 100vh;
+  height: 100dvh; /* modern browsers */
+}
+
+.h-\[100dvh\] {
+  height: 100vh; /* Win7 fallback first */
+}
+
+@supports (height: 100dvh) {
+  .h-\[100dvh\] {
+    height: 100dvh;
+  }
+}
+
+/* ─── Range inputs ─── */
+input[type="range"] {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 5px;
+  background: #e2e8f0;
+  border-radius: 10px;
+}
+
+.dark input[type="range"]::-webkit-slider-runnable-track {
+  background: #1e2231;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: #3b82f6;
+  border-radius: 50%;
+  cursor: pointer;
+  margin-top: -5.5px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+input[type="range"]::-moz-range-track {
+  height: 5px;
+  background: #e2e8f0;
+  border-radius: 10px;
+}
+
+.dark input[type="range"]::-moz-range-track {
+  background: #1e2231;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: #3b82f6;
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+}
+
+input[type="checkbox"] {
+  accent-color: #3b82f6;
+}
+
+/* ─── Buttons — Win7 compatible transitions ─── */
+button {
+  -ms-touch-action: manipulation;
+  touch-action: manipulation;
+  -webkit-transition: background-color 0.15s ease, opacity 0.15s ease;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+button:active {
+  opacity: 0.85;
+}
+
+/* ─── Smooth sidebar transition — Win7 safe ─── */
+.sidebar-transition {
+  -webkit-transition: width 0.3s ease-out;
+  transition: width 0.3s ease-out;
+  overflow: hidden;
+}
+
+/* ─── Animations ─── */
+@-webkit-keyframes spin {
+  to { -webkit-transform: rotate(360deg); transform: rotate(360deg); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin {
+  -webkit-animation: spin 1s linear infinite;
+  animation: spin 1s linear infinite;
+}
+
+@-webkit-keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@-webkit-keyframes fadeInUp {
+  from { opacity: 0; -webkit-transform: translate(-50%, 10px); transform: translate(-50%, 10px); }
+  to { opacity: 1; -webkit-transform: translate(-50%, 0); transform: translate(-50%, 0); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translate(-50%, 10px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@-webkit-keyframes scaleIn {
+  from { opacity: 0; -webkit-transform: scale(0.95); transform: scale(0.95); }
+  to { opacity: 1; -webkit-transform: scale(1); transform: scale(1); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-sidebar-expanded {
+  -webkit-animation: fadeIn 220ms ease-out;
+  animation: fadeIn 220ms ease-out;
+}
+
+.animate-sidebar-collapsed {
+  -webkit-animation: fadeIn 180ms ease-out;
+  animation: fadeIn 180ms ease-out;
+}
+
+/* ─── Toolbar bars — solid colors instead of backdrop-blur ─── */
+.toolbar {
+  background-color: var(--bg-toolbar);
+  border-bottom: 1px solid var(--border-main);
+}
+
+/* ─── Mobile tap targets ─── */
+@media (max-width: 640px) {
+  button, input[type="file"], select {
+    min-height: 44px;
+  }
+}
+
+/* ─── Layout ─── */
+.overflow-auto {
+  overflow-y: auto;
+  overflow-x: auto;
+}
+
+/* ─── Print ─── */
+@media print {
+  body { margin: 0; padding: 0; overflow: visible; }
+  canvas { width: 100% !important; height: auto !important; }
+}
