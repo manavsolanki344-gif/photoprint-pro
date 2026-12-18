@@ -1,6 +1,6 @@
 # PhotoPrint Pro – Advanced Studio Software
 
-Live Preview -- https://manavsolanki344-gif.github.io/photoprint-pro/u
+Live Preview -- https://manavsolanki344-gif.github.io/photoprint-pro/
 
 **PhotoPrint Pro** is a professional-grade web application designed for photo studios, Xerox centers, and digital service shops. It provides an all-in-one solution for passport photo generation, ID card layout preparation, and advanced PDF management.
 
